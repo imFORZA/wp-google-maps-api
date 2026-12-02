@@ -106,6 +106,8 @@ if ( ! class_exists( 'WPAPI_GOOGLE_MAPS' ) ) {
 		public static function print_map( $map_data, $echo = true ) {
 
 			$map_data = apply_filters( 'wpapi_google_map_data', wp_parse_args( $map_data, static::$defaults ) );
+			$map_data['width']  = static::sanitize_css_length( $map_data['width'] );
+			$map_data['height'] = static::sanitize_css_length( $map_data['height'] );
 			static::$map_data[] = $map_data;
 
 			$index = count( static::$map_data ) - 1;
@@ -117,6 +119,26 @@ if ( ! class_exists( 'WPAPI_GOOGLE_MAPS' ) ) {
 			} else {
 				return $html;
 			}
+		}
+
+		/**
+		 * Restrict a map dimension to a single CSS length.
+		 *
+		 * The value is placed inside an inline style attribute, so anything other
+		 * than one number and unit could add further declarations.
+		 *
+		 * @param  [Mixed] $value : Width or height supplied by the shortcode, widget, or filter.
+		 * @return [String]       : The length if valid, otherwise the 300px default.
+		 */
+		private static function sanitize_css_length( $value ) {
+			if ( ! is_scalar( $value ) ) {
+				return '300px';
+			}
+			$value = trim( (string) $value );
+			if ( preg_match( '/^\d+(\.\d+)?(px|em|rem|%|vh|vw)$/D', $value ) ) {
+				return $value;
+			}
+			return '300px';
 		}
 
 		/**
