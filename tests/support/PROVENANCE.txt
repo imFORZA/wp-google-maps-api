@@ -1,0 +1,22 @@
+These files are unmodified copies of the dependency source this project locks,
+so the leak test can run that code. They are test fixtures, not product code.
+
+codeclimate/php-test-reporter
+  version: dev-master
+  commit: c8327cdaa67f20805bfc576297720155cab76e59
+  lock: composer.lock (package codeclimate/php-test-reporter)
+  files: php-test-reporter/src/TestReporter/ApiClient.php
+         php-test-reporter/src/TestReporter/Entity/JsonFile.php
+         php-test-reporter/src/TestReporter/Entity/CiInfo.php
+         php-test-reporter/src/System/Git/GitCommand.php
+         php-test-reporter/src/Constants/Version.php
+
+satooshi/php-coveralls
+  version: v1.0.1
+  commit: da51d304fe8622bf9a6da39a8446e7afd432115c
+  lock: composer.lock (package satooshi/php-coveralls)
+  files: php-coveralls/src/Satooshi/Bundle/CoverallsBundle/Entity/ArrayConvertable.php
+         php-coveralls/src/Satooshi/Bundle/CoverallsV1Bundle/Entity/Coveralls.php
+         php-coveralls/src/Satooshi/Bundle/CoverallsV1Bundle/Entity/JsonFile.php
+         php-coveralls/src/Satooshi/Bundle/CoverallsV1Bundle/Entity/SourceFile.php
+         php-coveralls/src/Satooshi/Component/System/SystemCommand.php
